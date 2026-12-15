@@ -1,32 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JavaScript Assignments | Yuvraj Mehra</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#172033;background:#eef2ff}
-header{padding:58px 20px;text-align:center;color:white;background:linear-gradient(120deg,#101d44,#2458c6,#087e82)}
-header h1{margin:0 0 12px;font-size:clamp(28px,5vw,42px)}header p{margin:0;font-size:17px}
-main{max-width:1150px;margin:35px auto;padding:0 18px}.intro{text-align:center;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{display:block;padding:22px;min-height:170px;text-decoration:none;color:#172033;background:white;border:1px solid #dbe4f0;border-radius:15px;box-shadow:0 5px 18px #1e3a8a12;transition:.2s}
-.card:hover{transform:translateY(-5px);box-shadow:0 12px 24px #1e3a8a20}.num{color:#2563eb;font-weight:bold;font-size:12px;letter-spacing:1px}
-.card h2{margin:12px 0 8px;font-size:19px}.card p{margin:0 0 15px;color:#64748b;font-size:14px}.open{color:#0f766e;font-weight:bold;font-size:13px}
-footer{text-align:center;padding:28px;color:#64748b}
-</style></head><body>
-<header><h1>JavaScript Assignments</h1><p>BCA Practical Work · Yuvraj Mehra</p></header>
-<main><section class="intro"><h2>All Assignments</h2><p>Choose any assignment to open and run it.</p></section>
-<section class="grid"><a class="card" href="./All%20Assignment/Assignment1.html"><span class="num">ASSIGNMENT 01</span><h2>Leap Year Checker</h2><p>Check whether a year is a leap year.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment2.html"><span class="num">ASSIGNMENT 02</span><h2>Armstrong Number Finder</h2><p>Find Armstrong numbers in a range.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment3.html"><span class="num">ASSIGNMENT 03</span><h2>Chess Board Layout</h2><p>Display a chess board using JavaScript.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment4.html"><span class="num">ASSIGNMENT 04</span><h2>Student Details Table</h2><p>Show student records in a table.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment5.html"><span class="num">ASSIGNMENT 05</span><h2>Three Lowest & Highest Numbers</h2><p>Find the three lowest and highest values.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment6.html"><span class="num">ASSIGNMENT 06</span><h2>Alphabetical Sort</h2><p>Sort the letters of a string.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment7.html"><span class="num">ASSIGNMENT 07</span><h2>Password Strength Checker</h2><p>Check password strength as you type.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment8.html"><span class="num">ASSIGNMENT 08</span><h2>Style Customizer</h2><p>Apply text and background styles.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment9.html"><span class="num">ASSIGNMENT 09</span><h2>Student Form</h2><p>Enter details and view the result.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment10.html"><span class="num">ASSIGNMENT 10</span><h2>String Combinations</h2><p>Generate combinations from a string.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment11.html"><span class="num">ASSIGNMENT 11</span><h2>Dynamic Navigation Bar</h2><p>Create a navigation bar with JavaScript.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment12.html"><span class="num">ASSIGNMENT 12</span><h2>Mouse Events on Images</h2><p>Explore mouse events on images.</p><span class="open">Open assignment ↗</span></a>
-<a class="card" href="./All%20Assignment/Assignment13.html"><span class="num">ASSIGNMENT 13</span><h2>Number Patterns</h2><p>Generate patterns when hovering.</p><span class="open">Open assignment ↗</span></a></section></main><footer>13 JavaScript practical assignments · Yuvraj Mehra</footer>
-</body></html>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f5f9;color:#172033}
+.topbar{height:64px;background:#14213d;color:#fff;display:flex;align-items:center;padding:0 22px;gap:12px;box-shadow:0 2px 10px #0002}
+.topbar .logo{font-size:21px;font-weight:700}.topbar .sub{font-size:13px;color:#cbd5e1;margin-left:auto}
+.layout{display:flex;height:calc(100vh - 64px);min-height:520px}
+.sidebar{width:285px;flex-shrink:0;background:#fff;border-right:1px solid #dce2ec;display:flex;flex-direction:column}
+.side-head{padding:22px 18px 14px;border-bottom:1px solid #edf0f5}
+.side-head h2{font-size:17px;margin:0 0 6px}.side-head p{font-size:12px;color:#718096;margin:0}
+.assignment-list{padding:12px;overflow-y:auto}
+.assignment-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 11px;margin:3px 0;border:0;border-radius:9px;background:transparent;color:#334155;cursor:pointer;font-size:14px}
+.assignment-btn:hover{background:#f1f5f9}
+.assignment-btn.active{background:#e8efff;color:#1d4ed8;font-weight:700}
+.num{width:29px;height:29px;border-radius:8px;background:#eef2f7;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0}
+.active .num{background:#2458c6;color:white}
+.viewer{flex:1;min-width:0;display:flex;flex-direction:column;background:#e9edf4}
+.viewer-head{height:57px;flex-shrink:0;background:#fff;border-bottom:1px solid #dce2ec;display:flex;align-items:center;padding:0 20px;gap:12px}
+#current-title{font-size:15px;font-weight:700}
+.open-tab{margin-left:auto;color:#2458c6;text-decoration:none;font-size:13px;font-weight:600}
+#assignment-frame{width:100%;height:100%;border:0;background:#fff;flex:1}
+@media(max-width:700px){
+ .topbar{height:58px;padding:0 14px}.topbar .sub{font-size:11px}
+ .layout{height:auto;min-height:calc(100vh - 58px);display:flex;flex-direction:column}
+ .sidebar{width:100%;border-right:0;border-bottom:1px solid #dce2ec;max-height:255px}
+ .side-head{padding:13px 15px 10px}
+ .assignment-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;overflow:auto}
+ .assignment-btn{padding:9px 7px;font-size:12px;margin:0}
+ .viewer{height:calc(100vh - 315px);min-height:480px}
+ .viewer-head{height:49px;padding:0 12px}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="logo">JS Assignments</div><div class="sub">BCA Practical Work · Yuvraj Mehra</div></header>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="side-head"><h2>All Assignments</h2><p>Select an assignment to view it on the right.</p></div>
+  <nav class="assignment-list" id="assignment-list" aria-label="Assignment list"></nav>
+ </aside>
+ <main class="viewer">
+  <div class="viewer-head"><div id="current-title">Assignment 1</div><a class="open-tab" id="open-tab" href="./All%20Assignment/Assignment1.html" target="_blank" rel="noopener">Open in new tab ↗</a></div>
+  <iframe id="assignment-frame" title="Selected assignment output" src="./All%20Assignment/Assignment1.html"></iframe>
+ </main>
+</div>
+<script>
+const assignments=[
+"Leap Year Checker","Armstrong Number Finder","Chess Board Layout","Student Details Table",
+"Three Lowest & Highest Numbers","Alphabetical Sort","Password Strength Checker","Style Customizer",
+"Student Form","String Combinations","Dynamic Navigation Bar","Mouse Events on Images","Number Patterns"
+];
+const list=document.getElementById("assignment-list");
+const frame=document.getElementById("assignment-frame");
+const title=document.getElementById("current-title");
+const openTab=document.getElementById("open-tab");
+assignments.forEach((name,index)=>{
+ const number=index+1;
+ const path="./All%20Assignment/Assignment"+number+".html";
+ const button=document.createElement("button");
+ button.type="button";
+ button.className="assignment-btn"+(index===0?" active":"");
+ button.innerHTML='<span class="num">'+String(number).padStart(2,"0")+'</span><span>'+name+'</span>';
+ button.addEventListener("click",()=>{
+  frame.src=path;
+  title.textContent="Assignment "+number+" — "+name;
+  openTab.href=path;
+  document.querySelectorAll(".assignment-btn").forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");
+ });
+ list.appendChild(button);
+});
+title.textContent="Assignment 1 — "+assignments[0];
+</script>
+</body>
+</html>
